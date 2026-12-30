@@ -1,0 +1,57 @@
+---
+title: "Find and reuse notes"
+sidebarTitle: "Search & references"
+description: "Find a saved passage by name, words, or incoming links. Copy the original Markdown line with a link back to its source."
+---
+
+| What you remember | What to open | Default shortcut |
+| --- | --- | --- |
+| A Page name or folder | Quick switcher | `⌘O` |
+| A phrase on this Page | Find in Page | `⌘F` |
+| Words somewhere in the workspace | Search this workspace | `⌘⇧F` |
+| A note that links to this Page | View references | `⌘⇧L` |
+
+Workspace search and references use saved Markdown in the open folder. Press `⌘S` first if you just wrote the passage.
+
+## Find a line across the folder
+
+Press `⌘⇧F` and type `north gate`. In the [Orchard example](https://docs.doxmind.com/examples/Orchard.zip), expand **Field notes** if needed, then click the matching line to jump to the instruction about counting bees.
+
+The sidebar groups hits by Page. Search starts as you type. For a single character, press `Return`.
+
+| Try this query | What it finds |
+| --- | --- |
+| `"north gate"` | The phrase in the Markdown body, ignoring case |
+| `file:"Field notes" bees` | Lines containing `bees` in files whose names include `Field notes` |
+| `path:"Daily Notes" Orchard` | Lines about Orchard in [Daily Notes](/guides/daily-notes) |
+| `bees -path:Archive` | Matches for `bees` outside paths containing `Archive` |
+
+The sidebar shows up to 50 matching Pages. If a notice says results were limited or files could not be read, narrow the query or check file access. For [properties](/guides/properties) such as a tag in YAML, use a [collection](/guides/collections).
+
+## Trace an idea back to its source
+
+Open `Orchard.md` and press `⌘⇧L`. **View references** shows one row per line in another saved Page that links here. The line in `Field notes.md` containing `[[Orchard]]` appears under **North row**.
+
+- With one result, press `Return` to open the source at the link.
+- With several, filter by file path, section, or nearby words. Use `↑` and `↓` to preview the context of each match.
+- To start with a filter, select a short phrase such as `bees` in the editor before pressing `⌘⇧L`. Keep the selection on one line and within 90 characters. Clear the filter to see the rest.
+
+References include resolved Wiki links and local Markdown links such as `[project](Orchard.md)`. A plain mention of Orchard, a code example, or a link from the Page to itself stays out of this list. Use `⌘⇧F` to find plain mentions.
+
+## Copy the evidence without leaving the Page
+
+1. Put the cursor on a blank line in `Orchard.md` and open **View references**.
+2. Highlight the field note and press `⌘Return` or choose **Copy with source**. Wait for **Copied with source**.
+3. Press `Esc` to return to your writing position, then `⌘V` to paste.
+
+With both files at the top of the folder, the clipboard contains the original Markdown line and a separate link back.
+
+```markdown
+Count bees near the north gate for [[Orchard]].
+
+[[/Field notes]]
+```
+
+The surrounding preview stays out of the copy. Relative links inside the original line stay unchanged, so check them after pasting in another folder. To keep the passage connected to future edits, [embed it instead](/guides/links).
+
+If the source changed, reopen **View references** to refresh it. If doXmind reports **Copied the line only**, it could not verify a unique return link. Add one yourself by typing `[[` and choosing the right file.

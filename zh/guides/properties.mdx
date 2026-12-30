@@ -1,0 +1,54 @@
+---
+title: "页面属性与别名"
+description: "在 Markdown 文件开头用 YAML 设置页面别名，按标签整理笔记，或汇总项目清单。"
+---
+
+页面的标题、标签等信息可以写在文件开头的一小段 YAML 里。这段内容叫作**文件头（frontmatter）**，会跟着 Markdown 文件一起保存。你可以先写正文，之后再按需添加字段。
+
+## 给页面起个别名
+
+在 [Orchard 示例](https://docs.doxmind.com/examples/Orchard.zip)中，`Orchard.md` 有个别名叫 `Apple trial`。如果想给自己的页面添加别名，先在 doXmind 中保存并关闭工作区，然后用纯文本编辑器打开 Markdown 文件。
+
+如果文件开头已有用 `---` 分隔的文件头，直接修改里面的字段，保留原有的 `id` 和其他信息。如果还没有文件头，就在文件最开头、第一个标题之前添加一段。
+
+```markdown
+---
+title: Orchard
+aliases: ["Apple trial"]
+tags: ["research", "fruit"]
+type: project
+---
+
+# Orchard
+```
+
+保存文件，在 doXmind 中重新打开文件夹。在 `Field notes.md` 里输入 `[[Apple tr`，选中 **Orchard**，doXmind 会用文件名插入链接。直接写出完整的 `[[Apple trial]]` 也能打开同一个页面。
+
+别名在整个工作区内都有效。如果只想改一处链接的显示文字，可以写成 `[[Orchard|our trial]]`。遇到重名文件时，按[文件夹路径](/zh/guides/links)选择目标页面。
+
+## 为项目选择合适的字段
+
+| 字段 | 示例 | 用途 |
+| --- | --- | --- |
+| `title` | `Orchard` | 给页面指定标题，同时保留原文件名 |
+| `aliases` | `["Apple trial"]` | 让 Wiki 链接可以用别名指向这个页面 |
+| `tags` | `["research", "fruit"]` | 按一个或多个共同主题归类页面 |
+| `type` | `visit` | 区分实地记录和项目概览 |
+| `status` | `planned` | 在看板上按状态归类考察计划 |
+| `due` | `"2027-04-08"` | 在日历上显示考察日期 |
+
+在 `Field notes.md` 里，`type: visit`、`status: planned` 和 `due: "2027-04-08"` 说明下一次考察的类型、状态和日期。你可以[创建集合](/zh/guides/collections)，列出所有考察计划或按状态分组。工作区搜索只查找正文，单独写在文件头里的标签不会出现在搜索结果中。
+
+## 让字段值易读易用
+
+- 使用 `status`、`visit_count`、`next-step` 这样的顶层字段名。以英文字母或下划线开头，不要包含空格。
+- 字段值可以是文字、数字、`true`、`false` 或字符串列表。如果想原样保留日期或 `"001"` 这样的编号，记得用英文双引号括起来。
+- 别名和标签都要写成列表，即使只有一项。内容较多时，可以每项写一行。
+
+```yaml
+aliases:
+  - Apple trial
+  - Orchard study
+```
+
+如果找不到刚加的别名，先检查文件头末尾的 `---` 和列表缩进，再确认有没有其他页面用了同一个名字。在外部编辑器中保存更改后，重新打开文件夹。

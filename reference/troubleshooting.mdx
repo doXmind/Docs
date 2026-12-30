@@ -1,41 +1,42 @@
 ---
 title: "Troubleshooting"
-description: "Resolve common Page, Attachment, and legacy recovery issues."
+sidebarTitle: "Troubleshooting"
+description: "Protect an unsaved draft, locate a missing file or find out why a link, preview or export didn’t work."
 ---
 
-## A file does not appear in the workspace
+## Saving is paused
 
-- Confirm that it is a Markdown Page or supported local Attachment.
-- Refresh or reopen the folder after changing files outside doXmind.
-- PDF, spreadsheet, and HTML files are Attachments; DOCX, PPTX, standalone images, and arbitrary other extensions are not promised as workspace documents.
+If a Page changed outside doXmind, keep the window open. Choose **Compare versions** and check **My draft** against **On disk**.
 
-## An Attachment is read-only
+1. To keep both, choose **Save draft copy…** and give the copy an unused Markdown filename. Check that it was saved. This copy holds the draft body and leaves out the original frontmatter.
+2. If the metadata matters, preserve a separate copy of the disk file in Finder as well.
+3. Choose **Reload disk version** to use the external file in the original tab. This discards the unsaved draft in that tab. **Keep my version** overwrites the external changes with your draft.
 
-That is expected. PDF, spreadsheet, and HTML files are not Pages. Use **Open Externally** to work in the system application or **Reveal** to find the source file.
+Saving a draft copy leaves the conflict open until you make that choice. If a save is still in progress, wait for it to finish, check the file and try closing again.
 
-Opening an ordinary Attachment does not create a sidecar or rewrite the source.
+## A file is missing
 
-## Legacy recovery is unavailable or incomplete
+- **The sidebar is empty.** Use **File → Open Folder…** and choose the folder containing your Pages. Opening one file gives you access to that file alone.
+- **A Page is missing.** Check its extension in Finder. It must end in `.md` or `.markdown`. Check [excluded folders](/reference/settings) and confirm that a synced file is available locally.
+- **An attachment is missing.** Use **File → Open File…**. PDFs, spreadsheets and HTML files open as [read-only attachments](/workspaces/attachments).
+- **A file was deleted.** Check the Mac Trash before creating a replacement. Follow [Recover files](/workspaces/recovery) if older hidden files are present.
 
-An older Page, PDF, or spreadsheet sidecar can be corrupt, unsupported, or contain state that the isolated recovery bridge cannot interpret. doXmind reports that conservatively instead of treating evidence as empty.
+## A link won’t open
 
-Keep the original source, main sidecar, every `.bak`, `.lock`, and `.corrupt-*` artifact together. Do not rename, combine, replace, migrate, or delete them. Exporting a recovery report preserves those files and records the exact legacy bytes; it does not recreate the retired editor.
+Save both Pages in the same open workspace. If several folders contain a Page called `Orchard.md`, use a path such as `[[/Research/Orchard]]`. For a heading link, check that the heading exists and is unique. See [Links and embeds](/guides/links).
 
-## A Markdown Page changed outside doXmind
+If **View references** has no results, save the Page containing the link. Open the destination and run the command again. For plain text mentions, use [workspace search](/guides/find-and-reuse).
 
-The external `.md` or `.markdown` source remains authoritative. Resolve the visible conflict before making more edits. A normal Page save does not refresh or create a same-name sidecar.
+## An image or PDF is missing
 
-## Hidden legacy artifacts are not visible
+For a missing image preview, check the path **from the Page containing the image**. A Page in a subfolder might need `../assets/tree.png`. Use a local image inside the workspace. Remote image URLs do not load as local previews.
 
-In Finder or the macOS Trash, press `Cmd+Shift+.` to show hidden files. A sidecar begins with a dot and ends in `.doxmind`; related evidence can include `.bak`, `.lock`, and `.corrupt-*` suffixes.
+For a failed [PDF export](/markdown/save-and-export), open the Page, let previews finish loading and try **More actions → Export as PDF** again. Choose a writable folder and a new filename. Cancelling the save dialog leaves no new file.
 
-## Still need help?
+## A shortcut does something unexpected
 
-Email [support@doxmind.com](mailto:support@doxmind.com) and include:
+Check [Hotkeys](/reference/settings). With the defaults, `⌘O` searches for a Page, `⌘P` searches for a command and `⌘⌥O` opens the Mac file picker. Press **Esc** to leave a menu before trying again.
 
-- Your doXmind version from **Settings → About**
-- Your macOS version
-- The file type and approximate size
-- The exact message shown in the app
+## Get help
 
-Do not attach private documents unless you intend to share their contents with support.
+Choose **Help → Email Support** or [email support](mailto:support@waxis.org). Include your macOS version, the version under **Settings → About**, the steps you took and the exact message you saw. A short example with invented text is usually enough. Remove private names, paths and note content before sending a screenshot.

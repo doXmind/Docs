@@ -9,28 +9,20 @@
   },
   "favicon": "/logo/favicon.svg",
   "navigation": {
-    "anchors": [
+    "languages": [
       {
-        "anchor": "Documentation",
-        "icon": "book-open",
+        "language": "en",
         "groups": [
           {
-            "group": "Getting Started",
+            "group": "Get started",
             "pages": [
               "introduction",
-              "quickstart"
+              "quickstart",
+              "reference/whats-new"
             ]
           },
           {
-            "group": "Workspaces",
-            "pages": [
-              "workspaces/opening-files",
-              "workspaces/file-management",
-              "workspaces/storage-and-sidecars"
-            ]
-          },
-          {
-            "group": "Markdown",
+            "group": "Write",
             "pages": [
               "markdown/editor",
               "markdown/rich-blocks",
@@ -38,38 +30,87 @@
             ]
           },
           {
-            "group": "Attachments and recovery",
+            "group": "Connect notes",
             "pages": [
-              "pdf/edit-and-annotate",
-              "spreadsheets/workbooks"
+              "guides/links",
+              "guides/find-and-reuse",
+              "guides/daily-notes",
+              "guides/properties",
+              "guides/collections"
+            ]
+          },
+          {
+            "group": "Manage files",
+            "pages": [
+              "workspaces/opening-files",
+              "workspaces/file-management",
+              "workspaces/attachments",
+              "workspaces/storage-and-sidecars",
+              "workspaces/recovery"
             ]
           },
           {
             "group": "Reference",
             "pages": [
               "reference/keyboard-shortcuts",
+              "reference/settings",
               "reference/supported-formats",
-              "reference/troubleshooting",
-              "reference/whats-new"
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "cn",
+        "groups": [
+          {
+            "group": "开始使用",
+            "pages": [
+              "zh/introduction",
+              "zh/quickstart",
+              "zh/reference/whats-new"
+            ]
+          },
+          {
+            "group": "写作与编辑",
+            "pages": [
+              "zh/markdown/editor",
+              "zh/markdown/rich-blocks",
+              "zh/markdown/save-and-export"
+            ]
+          },
+          {
+            "group": "关联笔记",
+            "pages": [
+              "zh/guides/links",
+              "zh/guides/find-and-reuse",
+              "zh/guides/daily-notes",
+              "zh/guides/properties",
+              "zh/guides/collections"
+            ]
+          },
+          {
+            "group": "文件管理",
+            "pages": [
+              "zh/workspaces/opening-files",
+              "zh/workspaces/file-management",
+              "zh/workspaces/attachments",
+              "zh/workspaces/storage-and-sidecars",
+              "zh/workspaces/recovery"
+            ]
+          },
+          {
+            "group": "使用参考",
+            "pages": [
+              "zh/reference/keyboard-shortcuts",
+              "zh/reference/settings",
+              "zh/reference/supported-formats",
+              "zh/reference/troubleshooting"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Download",
-          "href": "https://github.com/doXmind/releases/releases/latest",
-          "icon": "download"
-        },
-        {
-          "anchor": "Website",
-          "href": "https://doxmind.com",
-          "icon": "globe"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/logo-light.svg",
@@ -92,11 +133,26 @@
       "href": "https://github.com/doXmind/releases/releases/latest/download/doXmind-mac-arm64.dmg"
     }
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/doxmind",
-      "github": "https://github.com/doxmind",
-      "linkedin": "https://www.linkedin.com/company/doxmind"
+  "redirects": [
+    {
+      "source": "/pdf/edit-and-annotate",
+      "destination": "/workspaces/attachments",
+      "permanent": true
+    },
+    {
+      "source": "/spreadsheets/workbooks",
+      "destination": "/workspaces/attachments",
+      "permanent": true
+    },
+    {
+      "source": "/attachments/pdf",
+      "destination": "/workspaces/attachments",
+      "permanent": true
+    },
+    {
+      "source": "/attachments/spreadsheets",
+      "destination": "/workspaces/attachments",
+      "permanent": true
     }
-  }
+  ]
 }

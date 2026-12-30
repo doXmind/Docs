@@ -1,34 +1,41 @@
 ---
 title: "Supported formats"
-description: "See which files are editable Pages, read-only Attachments, or unsupported workspace items."
+sidebarTitle: "Supported formats"
+description: "Check which files open as editable Pages, which open as attachment cards, and which images you can use in a Page."
 ---
 
-## Pages
+## Files you can open
 
-| Format | Open | Edit | Save behavior |
-| --- | --- | --- | --- |
-| `.md`, `.markdown` | Yes | Yes | Updates the portable Markdown source |
+Use **File → Open File…** (`⌘⌥O`) to choose a file on your Mac.
 
-Markdown Pages are the only first-class editable content type. One Markdown file is complete and remains useful in other Markdown tools.
+| Format | Extensions | What opens |
+| --- | --- | --- |
+| Markdown | `.md`, `.markdown` | Editable Page |
+| PDF | `.pdf` | Read-only attachment card |
+| Excel workbook | `.xlsx`, `.xlsm` | Read-only attachment card |
+| Comma-separated values | `.csv` | Read-only attachment card |
+| HTML | `.html`, `.htm` | Read-only attachment card |
 
-## Attachments
+Save Markdown as UTF-8. Syntax without a dedicated block stays editable as [Markdown source](/markdown/editor). To edit an [attachment](/workspaces/attachments), use **Open externally**.
 
-| Format | Current behavior |
-| --- | --- |
-| `.pdf` | Read-only Attachment; Open Externally, Reveal, and eligible legacy recovery export |
-| `.xlsx`, `.xlsm`, `.csv` | Read-only Attachment; Open Externally, Reveal, and eligible legacy recovery export |
-| `.html`, `.htm` | Read-only Attachment; Open Externally and Reveal |
+The sidebar tree shows Pages and folders. Dragging files from Finder into the tree imports only `.md` and `.markdown` files. Word, PowerPoint, older `.xls` workbooks and plain `.txt` files have no document view in doXmind. To bring in prose, paste the text into a new Page or export it as Markdown from the original app.
 
-Opening an ordinary Attachment does not create a sidecar or rewrite the source. doXmind does not provide PDF annotation, workbook formulas or formatting, or HTML editing.
+## Images inside a Page
 
-## Other files
+Use `.png`, `.apng`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.bmp` or `.ico` files up to 20 MiB each. Save the Page in your workspace, then paste or drop an image into an editable paragraph. doXmind copies it to `assets/` and inserts a relative Markdown path.
 
-Images can be referenced from a Markdown Page as local assets. DOCX, PPTX, standalone images, and arbitrary other extensions are not promised as workspace documents.
+To reference an existing image, give it its own line. For example, from a Page at the top of the workspace, use the path below.
 
-The internal `other` Attachment type is only a safe read-only fallback if an unknown format reaches the shared surface. It is not a promise that doXmind scans, lists, or registers every file type.
+```markdown
+![Blossom](assets/blossom.png)
+```
 
-## Legacy artifacts
+The path starts at the Page's folder and must stay inside the workspace. Remote URLs, absolute paths, symbolic links and SVGs don't produce local image previews. The Markdown reference remains editable.
 
-Older doXmind releases could create editable state beside PDF and spreadsheet files. Current releases preserve those sidecars only as recovery evidence. They do not resume the old editor or write new Attachment edit state.
+## Files you can save or export
 
-Recovery is explicit and zero-write: it exports a Markdown report containing exact legacy bytes while leaving the source and its artifacts unchanged. See [PDF Attachments and legacy recovery](/pdf/edit-and-annotate) and [Spreadsheet Attachments and legacy recovery](/spreadsheets/workbooks).
+- **Save** writes the current Markdown Page.
+- **Copy Markdown Source** saves a separate Markdown file at a new path.
+- **Export as PDF** produces a PDF for reading or printing. Keep the original Page for future edits.
+
+See [Save and export](/markdown/save-and-export) for the steps and how to handle changes made in another app.

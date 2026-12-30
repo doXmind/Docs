@@ -1,0 +1,37 @@
+---
+title: "Restore files and protect old edits"
+sidebarTitle: "Recover files"
+description: "Recover a deleted Page or folder from Trash and keep hidden files from older doXmind versions with their originals."
+---
+
+## Restore a deleted Page or folder
+
+1. Open **Trash** on your Mac. doXmind uses the system Trash for deletions.
+2. Locate the Page or folder. Press `⌘⇧.` in Finder to show hidden files. If you deleted a single Page, look for any matching files from older releases, listed below.
+3. Use **Put Back** when available. Restore the entire folder if it was deleted, or restore the Page and its matching hidden files to the same directory.
+4. Reopen the workspace in doXmind and check the Page, its links and local images.
+
+If a newer file already occupies the original path, keep both versions in separate folders while you compare them. If Trash has been emptied, restore a copy of the complete folder from a [backup](/workspaces/storage-and-sidecars).
+
+For an open Page with conflicting edits, [compare versions and save a draft copy](/markdown/save-and-export) before deciding which version to keep.
+
+## Recognize files from older releases
+
+Older versions could store edits in a hidden companion file called a *sidecar*. A Page's sidecar drops the Markdown extension. A PDF or spreadsheet sidecar keeps the original extension.
+
+| Original | Hidden companion |
+| --- | --- |
+| `Field notes.md` | `.Field notes.doxmind` |
+| `Orchard.markdown` | `.Orchard.doxmind` |
+| `Survey.pdf` | `.Survey.pdf.doxmind` |
+| `Harvest.xlsx` | `.Harvest.xlsx.doxmind` |
+
+Also keep every matching `.bak`, `.lock` and `.corrupt-*` file, even if the main sidecar is missing. A small file such as `.Survey.pdf.doxmind.lock` can remain after the old app closes. Leave it in place.
+
+## Inspect old edits safely
+
+**Keep the original set intact.** Copy the whole folder, including hidden files, before inspecting anything. Never rename, replace or delete individual sidecars to try to trigger recovery.
+
+doXmind 1.12.0 opens a Page from its Markdown source and leaves old sidecar contents alone. It can't reopen the old PDF or spreadsheet editor, merge those edits into the source, or export a recovery report.
+
+If you need to look for old text, open a **copy** of the sidecar in a local text editor without saving changes. Some contain JSON. A damaged file may be unreadable. Preserve all copies even if the first one looks empty.

@@ -1,0 +1,43 @@
+---
+title: "链接与嵌入页面"
+description: "把两篇笔记连起来，直接跳到某个段落，或在当前页面显示另一篇笔记的内容，省去来回复制。"
+---
+
+先打开两篇笔记所在的文件夹。在 [Orchard 示例](https://docs.doxmind.com/examples/Orchard.zip)中，`Field notes.md` 已经链接到 `Orchard.md`。试着从项目概览加一条指回实地记录的链接。
+
+## 添加第一条链接
+
+1. 在 `Orchard.md` 里另起一段，输入 `See [[fi`。
+2. 用方向键选中 **Field notes**，按 `Return` 或 `Tab` 补全链接。按 `Esc` 可以收起建议，保留已输入的内容。
+3. 按 `⌘S` 保存，把光标移到另一段。点击刚才的 **Field notes** 链接，即可打开这篇笔记。
+
+此时文件里写的是 `See [[Field notes]]`。如果想把链接显示为 **the visit plan**，可以写成 `See [[Field notes|the visit plan]]`。文件名不变。
+
+## 跳到标题或段落
+
+如果同伴只想确认几点开始观察，可以把链接直接指向计划中写明时间的地方。
+
+- **跳到小节**。用 `[[Field notes#North row]]` 跳到标题 `## North row`。
+- **跳到段落**。用 `[[Field notes#^gate-time]]` 跳到末尾带有 ` ^gate-time` 的段落。要标记自己的段落，在段末加一个空格，再写上 `^gate-time` 这样的唯一标记。
+
+标题或标记在目标页面中应只出现一次。如果打开的文件正确，却没跳到预期位置，请检查拼写和重复项。
+
+## 在当前页面显示另一篇笔记的内容
+
+在 `Orchard.md` 里单独写下面这一行，上下各留一个空行。
+
+```markdown
+![[Field notes#North row]]
+```
+
+预览会显示 **North row** 及其下级小节，直到下一个同级或更高级的标题为止。点击预览顶部的页面名称就能编辑原文。项目概览文件里只保存上面这一行。
+
+用 `![[Field notes#^gate-time]]` 可以只显示时间说明，用 `![[Field notes]]` 可以显示整页。如果想保留一份能单独修改的摘录，可以[复制原文并附上来源](/zh/guides/find-and-reuse)。
+
+## 解决找不到页面或页面重名的问题
+
+链接下方的虚线表示 doXmind 无法确定唯一的目标页面。**点击指向不存在页面的链接可能会新建文件**。例如，点击 `[[Soil tests]]` 可能会在工作区根目录创建 `Soil tests.md`。建议先核对拼写。
+
+遇到重名页面时，可以在建议列表中按文件夹选择，也可以直接写出路径，例如 `[[Visits/Field notes]]`。只写文件名时，doXmind 会优先查找与当前页面同目录的文件。你也可以给同一个文件起个[别名](/zh/guides/properties)。
+
+要查看哪些笔记链接到了这里，打开目标页面，按 `⌘⇧L` [查看引用来源](/zh/guides/find-and-reuse)。

@@ -1,63 +1,47 @@
 ---
-title: "Quickstart"
-description: "Install doXmind and create your first local workspace."
+title: "Your first workspace"
+sidebarTitle: "Your first workspace"
+description: "Open a small research project, follow a link to its source and save a new Page you can find in Finder."
 ---
 
-## 1. Install the desktop app
+## Install doXmind
 
-<Steps>
-  <Step title="Download the latest release">
-    Download the [macOS Apple silicon `.dmg`](https://github.com/doXmind/releases/releases/latest/download/doXmind-mac-arm64.dmg).
-  </Step>
-  <Step title="Move doXmind to Applications">
-    Open the disk image, then drag doXmind into your Applications folder.
-  </Step>
-  <Step title="Launch doXmind">
-    Open doXmind from Applications. No account or sign-in is required.
-  </Step>
-</Steps>
+The desktop release runs on **Macs with Apple silicon**. Check **Apple menu → About This Mac** for an Apple M-series chip.
 
-## 2. Choose how to start
+1. [Download the Mac app](https://github.com/doXmind/releases/releases/latest/download/doXmind-mac-arm64.dmg) and open the disk image.
+2. Drag **doXmind** into **Applications**.
+3. Open it from Applications. You can start without an account.
 
-The welcome screen lets you open a folder workspace or a single file. For ongoing projects, choose **Open Folder**: doXmind works only inside the folder you select and its subfolders.
+## Open the example folder
 
-- **Open Folder** — browse Pages, supported Attachments, and subfolders in the sidebar.
-- **Open File** — open one Markdown Page or supported Attachment without creating a workspace.
-- **New Page** — create a new local Markdown file.
+[Download Orchard.zip](https://docs.doxmind.com/examples/Orchard.zip) and double-click it in Finder. It contains three small Markdown files. You can edit the copies freely.
 
-## 3. Create or open a Page
+Choose **File → Open Folder…** (`⌘⇧O`) and select the extracted **Orchard** folder. Open the folder itself so doXmind can find all three Pages.
 
-In a folder workspace, the **New** menu creates a Page, a folder, or a Page from a template. It does not create PDFs or workbooks. Existing `.md`, `.markdown`, `.pdf`, spreadsheet, and HTML files can appear in the workspace.
+| Page | What you’ll find |
+| --- | --- |
+| Field notes | A link, a time and a table for recording bee visits |
+| Orchard | The research question and a checklist |
+| Visits | A table of upcoming visits, built from the other files |
 
-## 4. Save your work
+## Follow a link both ways
 
-Press `Cmd+S` to save the current Page to its `.md` or `.markdown` source. Use **Export PDF** on a Page to create a derived PDF at a destination you choose.
+1. Open **Field notes** in the sidebar. Under **North row**, click the underlined **Orchard** link to open the project.
+2. Press `⌘⇧L` for **View references**. Look for the sentence about the north gate.
+3. Press **Return**. You’re back at the sentence in **Field notes**.
 
-PDF, spreadsheet, and HTML files are read-only Attachments. Use **Open Externally** or **Reveal** for the original file.
+![View references showing the sentence from Field notes that links to Orchard](/assets/references.png)
 
-<Warning>
-  An existing `.doxmind`, `.bak`, `.lock`, or `.corrupt-*` artifact is legacy recovery evidence. Keep it with its source file; current doXmind never overwrites or deletes it.
-</Warning>
+## Write your own Page
 
-## Next steps
+1. Press `⌘O` to open the quick switcher. Type `Weather` and choose **Create “Weather”**.
+2. Type `Light rain at the north gate.` and press `⌘S`.
+3. Choose **File → Reveal in Finder**. Look for `Weather.md` in the Orchard folder.
 
-<CardGroup cols={2}>
-  <Card title="Open files and folders" icon="folder-open" href="/workspaces/opening-files">
-    Learn the difference between a workspace, a Page, and an Attachment.
-  </Card>
-  <Card title="Edit Markdown" icon="file-lines" href="/markdown/editor">
-    Explore the source-backed Block editor, outline, search, and document tools.
-  </Card>
-  <Card title="PDF Attachments" icon="file-pdf" href="/pdf/edit-and-annotate">
-    Keep PDFs read-only and preserve any legacy recovery evidence.
-  </Card>
-  <Card title="Spreadsheet Attachments" icon="table" href="/spreadsheets/workbooks">
-    Open workbooks externally and preserve legacy recovery evidence.
-  </Card>
-  <Card title="Check supported formats" icon="file-circle-check" href="/reference/supported-formats">
-    Review current format and compatibility boundaries.
-  </Card>
-  <Card title="Learn the shortcuts" icon="keyboard" href="/reference/keyboard-shortcuts">
-    Open, save, search, and switch Pages faster.
-  </Card>
-</CardGroup>
+You can now repeat the same steps with your own folder. If you prefer to start with a blank draft, choose **New page** on the welcome screen and save it to a location of your choice.
+
+## Try one more change
+
+In **Field notes**, add a line with `[[Weather]]` and save. Open **Weather** and check **View references** again. You should see the new line there.
+
+Learn how to [link to a specific heading](/guides/links) or [keep the original source with a quote](/guides/find-and-reuse).

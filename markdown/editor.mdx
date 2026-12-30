@@ -1,40 +1,63 @@
 ---
-title: "Markdown editor"
-description: "Write portable Markdown with a source-backed Block editor."
+title: "Write and edit Pages"
+sidebarTitle: "Edit a page"
+description: "Turn rough notes into headings and tasks, format a phrase, and move whole sections of a list without cutting and pasting."
 ---
 
-doXmind presents a Markdown Page as an editable Block document while keeping its source in one `.md` or `.markdown` file.
+Open `Field notes.md` in the [Orchard example](https://docs.doxmind.com/examples/Orchard.zip) and click at the end of the Page. A paragraph, heading, or list item is a **block**. Select words to change how they look, or select blocks to rearrange the Page.
 
-## Write and structure
+## Start a section
 
-The editor supports common Markdown structures including:
+1. On an empty line, type `/h2` and choose **Heading 2**. Type `South row`.
+2. Press `Return` and write `Three trees are in bloom.`
+3. Press `Return`, type `/todo`, and choose **To-do**. Type `Photograph the first blossoms`. Click the checkbox when you're done.
 
-- Headings, paragraphs, and dividers
-- Bulleted, numbered, and task lists
-- Quotes, links, images, and Wiki Links
-- Inline code and fenced code blocks
-- Tables, math, Mermaid, callouts, and toggles
+You can also start a line with `##` for a heading, `-` for a bullet, or `1.` for a numbered list. Follow the marker with a space. In a paragraph, `⇧ Return` adds a line without starting another block.
 
-Type `/` to open the Block menu, or press `Cmd+K` to open the command palette. Unsupported syntax remains available as exact raw Markdown instead of being silently changed.
+A slash at the start of a line or after a space opens the insert menu. Use the arrow keys to browse and `Return` to choose. `Esc` dismisses the menu and leaves what you typed in place. A slash inside a word, such as `east/west`, stays literal.
 
-## Navigate a long Page
+![Insert menu with a search field, headings, tasks and tables](/assets/doxmind-1.12.0-insert.png)
 
-- Open the outline to jump between headings.
-- Press `Cmd+F` to search within the current Page.
-- Press `F11` for focus mode.
-- Press `Cmd+B` to show or hide the workspace sidebar.
+## Format a phrase or add a link
 
-## Work with external Markdown
+Drag across a phrase or double-click a word. Use the floating toolbar or press `⌘B` for bold, `⌘I` for italics, or `⌘E` for inline code. Apply the same style again to remove it.
 
-The `.md` file remains readable and editable outside doXmind. When another editor changes it, doXmind treats the external source as authoritative and shows a conflict prompt if the open Page has changed locally.
+To add a web link, select the label, press `⌘K`, enter the URL, and press `Return`. To change the destination, click inside the link text and press `⌘K` again. For a link to another Page, type `[[` and [choose a local Page](/guides/links).
 
-Page state is Markdown itself: doXmind does not maintain a same-name Page sidecar or HTML editor document. Properties, aliases, tags, and links live in YAML frontmatter or visible Markdown.
+![Text selection with Bold active in the floating toolbar](/assets/doxmind-1.12.0-writing.png)
 
-<CardGroup cols={2}>
-  <Card title="Rich blocks" icon="shapes" href="/markdown/rich-blocks">
-    Learn the portable syntax behind source-backed Blocks.
-  </Card>
-  <Card title="Save and export" icon="file-export" href="/markdown/save-and-export">
-    Understand source saves and local PDF export.
-  </Card>
-</CardGroup>
+## Turn notes into a nested list
+
+Start a bullet for `North row`. Press `Return` to continue the list, then `Tab` to nest the next item under it. Type `Count blossoms`, press `Return`, and add `Check soil moisture`.
+
+```markdown
+- North row
+  - Count blossoms
+  - Check soil moisture
+- South row
+```
+
+Use `⇧ Tab` to move an item out one level. Pressing `Return` on an empty nested item also moves it out one level. On an empty top-level item, `Return` ends the list.
+
+## Move or duplicate blocks
+
+Hover to the left of a block. The **+** button inserts a block below it. Hold `Option` while clicking **+** to add a blank line above. Drag the grip to move the block, or click it to open **Block actions**.
+
+To turn an existing paragraph into a heading, open **Block actions** with `⌘/` and choose **Turn into** → **Heading 2**. You can also search the menu for `heading 2`.
+
+For several blocks at once, use the keyboard.
+
+1. Click in a paragraph and press `Esc` with no menu open. The entire block is selected.
+2. Hold `Shift` and press `↑` or `↓` to extend the selection.
+3. Press `⌥↑` or `⌥↓` to move the selection, `⌘D` to duplicate it, or `⌘C` to copy its Markdown.
+4. Press `Return` to resume editing an editable block. Use `⌘Z` to undo an unwanted change.
+
+A selected parent list item takes its nested items with it. If you only need one task, select that task directly.
+
+## Work through a long Page
+
+Use **Fold section** in a heading's block menu to hide its contents while you work elsewhere. To reveal every section, press `⌘P` and run **Unfold all sections**.
+
+Press `⌘F` to find text on this Page. Use `Return` for the next match and `⇧ Return` for the previous one. Press `⌘⌥F` to replace text. Matches stay within a single editable block, so search for a shorter phrase if your text spans two paragraphs.
+
+For more ways to structure a note, see [tables, images, and diagrams](/markdown/rich-blocks). To search across files, see [find and reuse notes](/guides/find-and-reuse).

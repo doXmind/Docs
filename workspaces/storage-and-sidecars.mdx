@@ -1,41 +1,43 @@
 ---
-title: "Local storage and legacy sidecars"
-description: "Understand portable Markdown Pages and preserve legacy recovery artifacts."
+title: "Storage and privacy"
+sidebarTitle: "Storage & privacy"
+description: "Find the files behind a Page, see what stays in the app profile, and back up a workspace you can reopen elsewhere."
 ---
 
-Your source files stay in the folders you choose. A Markdown Page is one complete `.md` or `.markdown` file. Its body, properties, aliases, tags, and links are stored in Markdown or YAML frontmatter; normal Page work does not create a same-name `.doxmind` file.
+## Where your work lives
+
+Open a Page and press `⌘⌥R` to reveal it in Finder. Its text, links, and any properties in YAML frontmatter travel with the `.md` or `.markdown` file. Another Markdown editor can open the same file.
+
+Here’s one way to extend the [Orchard example](/quickstart) with a photo and a PDF.
 
 ```text
-Project/
-├── Project Plan.md
-├── Research Report.pdf
-├── Quarterly Plan.xlsx
-└── assets/
-    └── diagram.png
+Orchard/
+├── Orchard.md
+├── Field notes.md
+├── Visits.md
+├── assets/
+│   └── blossom.png
+└── Survey.pdf
 ```
 
-## What doXmind writes
+In this example, `Field notes.md` can display `![Blossom](assets/blossom.png)`. The Markdown stores the path. The image bytes live in `blossom.png`. Copying only the Page leaves the image behind.
 
-| Item | Source of truth | Current write behavior |
-| --- | --- | --- |
-| Markdown Page | One `.md` or `.markdown` file | Updates only the Markdown source |
-| Ordinary Attachment | The original PDF, spreadsheet, or HTML file | Never rewritten by doXmind |
-| Legacy sidecar | Historical evidence beside a source file | Read only through explicit recovery export |
+Saving a Page updates its Markdown file. Adding an image can create a separate file under `assets/`. A PDF export goes to the destination you choose. If you approve link repairs during a [move or rename](/workspaces/file-management), the other Pages listed in the preview can change too.
 
-## Legacy sidecars
+## What the app remembers
 
-Older versions could create hidden `.doxmind` sidecars beside Pages, PDFs, or spreadsheets. Those bytes can contain user work, but they are not part of the current Page or Attachment model. Keep the complete artifact family together when it exists.
+doXmind keeps preferences and recent locations in its local app profile on your Mac. Recent locations can include folder paths, file names, lines and columns. They let you return to a spot in a Page. They contain no draft text.
 
-<Warning>
-  Do not manually edit, replace, or delete a legacy `.doxmind` sidecar. Current recovery exports a Markdown report with exact legacy bytes; it never recreates the retired editor or rewrites the source file.
-</Warning>
+Choose **File → Open Recent → Clear Recents** to clear recent files, folders and saved reading positions. Your documents stay on disk.
 
-- A `<sidecar>.lock` file may remain after an older operation; do not delete it manually.
-- A `<sidecar>.bak` file is a historical backup.
-- A `<sidecar>.corrupt-*` file preserves unreadable evidence.
+## When a network connection is used
 
-For an everyday backup, preserve the full workspace folder, including hidden files. If legacy artifacts exist, preserve them with their source and export a recovery report before considering any cleanup.
+Writing, searching the workspace, previewing local images and exporting PDFs work offline. doXmind requires no account and has no built-in sync or usage telemetry.
 
-## Privacy and network access
+- **doXmind → Check for Updates…** contacts the update service with the app version, platform and processor architecture. An available update can download as part of that check.
+- External links and files open in other apps, which have their own network settings.
+- A workspace in iCloud Drive, Dropbox or another synced directory follows that provider's sync rules. For a local-only project, choose a folder outside those directories.
 
-doXmind does not upload documents, provide cloud sync, or require an account. Folders stored in iCloud Drive, Dropbox, or another synced location can still be uploaded by that provider according to its settings.
+## Back up a workspace
+
+Save open Pages, then copy the entire workspace folder, including subfolders, images, attachments and any [hidden files from older releases](/workspaces/recovery). Keep the same relative paths. To check the backup, open the copied folder separately and follow a link or inspect a Page with a local image.

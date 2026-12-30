@@ -1,0 +1,78 @@
+---
+title: "创建集合"
+description: "把文件夹里的笔记汇总成表格、看板或日历。每一条记录都来自一个 Markdown 页面。"
+---
+
+## 先看一个现成的表格
+
+下载并解压 [Orchard 示例](https://docs.doxmind.com/examples/Orchard.zip)，在 doXmind 中打开整个文件夹，选择 **Visits**。表格中只有一行 **Field notes**，状态为 `planned`，日期为 `2027-04-08`。项目概览的类型是 `project`，所以没有列入表格。
+
+![doXmind 中的 Visits 集合，列出了 Field notes 及其状态和日期](/assets/visits.png)
+
+集合是只读视图。要更改日期或状态，请修改原文件中的[页面属性](/zh/guides/properties)。
+
+## 再加一次考察
+
+先保存内容并关闭工作区，再用纯文本编辑器在同一个文件夹里新建 `South row.md`。在文件开头写入以下内容。
+
+```markdown
+---
+type: visit
+status: booked
+due: "2027-04-11"
+---
+
+# South row
+
+Check the trees beside the stream.
+```
+
+保存文件，在 doXmind 中重新打开文件夹，选择 **Visits**。表格会按日期排序，**South row** 应该排在 **Field notes** 后面。
+
+## 自己编写查询
+
+下面是 `Visits.md` 中完整的集合定义。想在其他 Markdown 文件中使用它，复制整个代码块，包括开头和结尾的三枚反引号。
+
+````markdown
+```doxmind-collection
+{
+  "version": 2,
+  "view": "table",
+  "filters": [{ "property": "type", "operator": "equals", "value": "visit" }],
+  "columns": ["status", "due"],
+  "sort": [{ "property": "due", "direction": "asc" }]
+}
+```
+````
+
+- **filters** 决定纳入哪些页面。页面需要满足所有条件。可以用 `equals` 判断值是否相等，用 `contains` 判断是否包含指定内容，或用 `exists` 判断字段是否存在。
+- **columns** 决定在页面名称旁显示哪些属性。
+- **sort** 决定排列顺序。示例中日期越早越靠前，改用 `desc` 就能倒序排列。缺少排序值的页面会排在最后。
+
+这三个数组都要保留，即使其中某个数组为空。JSON 中使用英文双引号，最后一项后面不要加逗号。
+
+## 切换到看板或日历
+
+把上面示例中的 `"view": "table",` 换成下面任意一组两行代码。第二行末尾的逗号要保留，因为后面还有 `filters`。
+
+**按状态分组查看考察计划**
+
+```json
+"view": "board",
+"groupBy": "status",
+```
+
+两次考察的状态不同，会分别出现在两列中。没有填写状态的页面可以在 **Missing** 列找到。
+
+**按日期查看考察计划**
+
+```json
+"view": "calendar",
+"dateBy": "due",
+```
+
+日期要按 `YYYY-MM-DD` 格式填写，并且是日历上实际存在的日期。日期缺失或无效的页面会列在 **Unscheduled** 下。
+
+## 表格为空怎么办
+
+确认你打开了整个文件夹，文件也已保存，再检查页面中的 `type` 和 `visit` 是否与筛选条件拼写一致。想临时查看所有页面，可以改成 `"filters": []`。如果集合定义本身报错，先复制上面的完整示例，然后一次只改一个字段。

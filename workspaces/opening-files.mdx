@@ -1,43 +1,32 @@
 ---
-title: "Open files and folders"
-description: "Choose a folder workspace, open a standalone Page or Attachment, or create a new Page."
+title: "Open a folder or file"
+sidebarTitle: "Files & folders"
+description: "Choose a workspace for a project, open one file in place, or start a draft before choosing where to save it."
 ---
 
-doXmind works directly with files on your Mac. Open a folder for an ongoing project or open one file for a focused task.
+## Open a project folder
 
-## Open a folder workspace
+In the [Orchard example](/quickstart), `Field notes.md` links to `Orchard.md`. Open the folder containing both Pages so you can follow [links](/guides/links) and [search across Pages](/guides/find-and-reuse).
 
-Choose **Open Folder** on the welcome screen, or press `Cmd+Shift+O`.
+1. Choose **Open Folder** on the welcome screen or **File → Open Folder…** (`⌘⇧O`).
+2. Select your project folder in Finder. That folder becomes the top level of the workspace. The files stay where they are.
+3. Click a Page in the sidebar to open it in a tab. Press `⌘O` for the **Quick Switcher** and type part of another filename.
 
-A folder workspace gives you:
+The sidebar tree shows folders and Markdown Pages. A folder that looks empty here may still contain [attachments](/workspaces/attachments) or images. Use **File → Reveal in Finder** (`⌘⌥R`) to locate the current file on disk.
 
-- A sidebar for Markdown Pages, supported Attachments, and subfolders
-- Tools to create, rename, move, and delete Pages and folders
-- Quick switching between open Pages
-- Local links between Markdown Pages
+## Open a single file
 
-doXmind works within the folder you select and its subfolders. If you need access to a different project, open that folder as a new workspace.
+Choose **File → Open File…** (`⌘⌥O`) and select a [supported file](/reference/supported-formats). You can also drop a file onto the welcome screen.
 
-## Open one file
+A standalone file opens without listing its neighbors. You can edit Markdown in place or open a read-only attachment. To work with the other notes in the same directory, open the enclosing folder as a workspace.
 
-Choose **Open File**, or press `Cmd+O`, to open a standalone Markdown Page or supported Attachment. A Page remains its original Markdown file; opening an Attachment does not create a sidecar or rewrite it.
+## Start with a blank Page
 
-## Create a new Page
+- **On the welcome screen**, choose **New page**. The draft lives in memory until you press `⌘S` and choose a location.
+- **In a folder workspace**, press `⌘N` to create a Markdown file in that folder. To create one inside a subfolder, right-click the subfolder and choose **New page**.
 
-Press `Cmd+N` to create a Markdown Page. In a folder workspace, the sidebar can also create:
+## Return to your work
 
-- Blank Markdown Pages
-- Markdown Pages from a template
-- Folders
+Choose a folder under **Recent** on the welcome screen. **Continue writing** can take you back to a saved position in a Page. The workspace home shows up to four recent Pages that still exist. External edits can shift the saved position.
 
-## Switch between Pages
-
-Press `Cmd+P` from the native Edit menu to open the quick file switcher. You can always select a file from the sidebar or recent Pages list.
-
-<Tip>
-  Use `Cmd+Option+R` to reveal the current source file in Finder.
-</Tip>
-
-## Supported files
-
-`.md` and `.markdown` are editable Pages. PDF, spreadsheet (`.xlsx`, `.xlsm`, `.csv`), and HTML (`.html`, `.htm`) files are read-only Attachments. See [Supported formats](/reference/supported-formats) for details.
+To keep one project open while working on another, click the workspace name at the top of the sidebar and `⌘`-click a recent entry. Choose **Close Folder** from the same menu to leave a project without removing any files.

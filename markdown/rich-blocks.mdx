@@ -1,32 +1,74 @@
 ---
-title: "Rich blocks"
-description: "Use source-backed Blocks and portable Markdown syntax."
+title: "Tables, images, and diagrams"
+sidebarTitle: "Tables, images & more"
+description: "Build a table, bring in a photo, and add code, equations, callouts, and collapsible notes to a Markdown Page."
 ---
 
-Open the Block menu with `/` to insert common Markdown structures. Each supported Block writes visible source rather than a hidden editor record.
+## Record observations in a table
 
-## Available Blocks
+Open `Field notes.md` in the [Orchard example](https://docs.doxmind.com/examples/Orchard.zip). Under **What to record**, click the empty cell next to Bramley, type `12`, press `Tab`, and type `3`. You’ve recorded 12 open flowers and three bee visits.
 
-### Callouts and toggles
+To make your own table, type `/table` on an empty line and press `Return`. Click the header cells to replace the sample labels. A two-column summary of your counts could look like this.
 
-Use callouts to emphasize notes, tips, warnings, and important context. Toggles use portable `<details>` and `<summary>` source with Markdown content.
+```markdown
+| Tree    | Bee visits |
+| ------- | ---------: |
+| Bramley |          3 |
+| Gala    |          7 |
+```
 
-### Math and diagrams
+- `Tab` moves to the next cell. In the final cell, it adds a row and moves to the first column.
+- `⇧ Tab` moves back one cell.
+- `Return` moves down in the same column, adding a row if needed.
+- To add a column, hover over a cell and click the handle on the **top** edge of its column. Choose **Insert right** or **Insert left**. Use **Align right** for a column of numbers.
+- For row actions, use the handle on the **left** edge of the row. **Clear contents** empties the cells. **Delete** removes the row.
 
-Add inline or display math with KaTeX syntax. Mermaid diagrams are stored in fenced `mermaid` code blocks, so their source remains portable.
+A table holds values you enter on this Page. To list matching Pages from a folder, use a [collection](/guides/collections).
 
-### Code and tables
+## Add a photo
 
-Use fenced code blocks with an optional language. Tables preserve the Markdown delimiter row, including column alignment.
+Save the Page in your workspace first. Click in a paragraph, then paste an image or drop it into the text. doXmind copies the image into the workspace's `assets` folder and inserts a relative Markdown link. Each image can be up to 20 MiB.
 
-### Images and links
+If the photo already lives in your workspace, type `/image` to insert a placeholder. Replace its sample path and description. For `Field notes.md` at the workspace root, a photo in `assets` looks like this.
 
-Images use relative Markdown references to workspace assets. Link Pages with `[[Wiki Links]]`, standard Markdown links, or visible `^block-id` anchors for unique block embeds.
+```markdown
+![First blossoms in the north orchard](assets/blossoms.jpg)
+```
 
-### Raw Markdown
+A Page one folder deeper would use `../assets/blossoms.jpg`. Keep the image inside the workspace. If a preview is missing, check the path from the Page's folder, including the extension. When you share the Markdown file, include the images at the same relative paths.
 
-Some syntax is not rendered as a dedicated Block yet, including footnotes, reference-style links, definition lists, and some inline math. It stays editable as exact raw Markdown.
+## Add code, a diagram, or an equation
 
-<Note>
-  A Page's complete editable state is its Markdown source. There is no current rich-layout sidecar to keep beside the file.
-</Note>
+**Code.** Choose `/code` and type or paste your snippet between the fences. Use the language control on the block to set the language for highlighting.
+
+**Diagram.** Choose `/mermaid` and replace the sample in **Mermaid source** with the lines below. The editor supplies the surrounding Markdown fence.
+
+```mermaid
+flowchart LR
+  A[Count flowers] --> B[Record bee visits]
+  B --> C[Compare trees]
+```
+
+**Equation.** Choose `/equation` and enter `\frac{3}{10} = 30\%` in **LaTeX source**. doXmind supplies the `$$` delimiters. Click a rendered equation or diagram to edit its source again.
+
+## Highlight a note or hide extra detail
+
+Callouts and toggles use Markdown patterns you can paste into an empty block. For a callout, keep the leading `>` on each line. Click the callout icon to change the type.
+
+```markdown
+> [!NOTE] Counting rule
+> Count a bee once per visit, even if it lands on several flowers.
+```
+
+For a toggle, keep the blank lines around the body. Click the arrow to expand or collapse the details. Click the title itself to edit it.
+
+```markdown
+<details>
+<summary>How we sampled each plot</summary>
+
+We checked the first ten trees along the **east fence**.
+
+</details>
+```
+
+Other Markdown readers may show the source for these blocks. If doXmind encounters syntax it cannot display as a dedicated block, you can edit the raw Markdown directly. To see how the rendered Page will travel as a PDF, [export a copy](/markdown/save-and-export).

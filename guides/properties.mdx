@@ -1,0 +1,55 @@
+---
+title: "Properties and aliases"
+sidebarTitle: "Properties & tags"
+description: "Use YAML at the top of a Markdown file to give a Page another name, group notes by tag, and make a project list."
+---
+
+A Page can carry its own metadata in a short YAML section called **frontmatter**. It travels with the Markdown file. You can write without it and add fields later.
+
+## Give a Page another name
+
+In the [Orchard example](https://docs.doxmind.com/examples/Orchard.zip), `Orchard.md` has the alias `Apple trial`. To add one to your own Page, save your work in doXmind, close the workspace, and open the Markdown file in a plain-text editor.
+
+If the file already starts with a `---` section, update the fields inside it. Keep the existing `id` and any other fields. For a file without frontmatter, put a single section at the very top, before the first heading.
+
+```markdown
+---
+title: Orchard
+aliases: ["Apple trial"]
+tags: ["research", "fruit"]
+type: project
+---
+
+# Orchard
+```
+
+Save the file and reopen the folder in doXmind. In `Field notes.md`, type `[[Apple tr`. Choose **Orchard** to insert a link using its filename. A complete link written as `[[Apple trial]]` also resolves to that Page.
+
+An alias works across the workspace. To change the wording of just one link, use `[[Orchard|our trial]]`. If another file already uses the name, choose the file by its [folder path](/guides/links).
+
+## Choose fields for a project
+
+| Field | Example | Purpose |
+| --- | --- | --- |
+| `title` | `Orchard` | Give the Page a title while keeping the filename |
+| `aliases` | `["Apple trial"]` | Make another name available to Wiki links |
+| `tags` | `["research", "fruit"]` | Group Pages that share one or more topics |
+| `type` | `visit` | Distinguish field visits from project overviews |
+| `status` | `planned` | Group visits on a board |
+| `due` | `"2027-04-08"` | Put a visit on a calendar |
+
+In `Field notes.md`, the fields `type: visit`, `status: planned`, and `due: "2027-04-08"` describe the next trip. [Create a collection](/guides/collections) to list those visits or group them by status. Workspace text search looks in the body, so a tag stored only in frontmatter will not appear as a matching line.
+
+## Keep values easy to read
+
+- Use top-level names such as `status`, `visit_count`, or `next-step`. Start with a letter or underscore and avoid spaces.
+- Use text, numbers, `true` or `false`, and lists of strings. Quote dates and values such as `"001"` when you want to preserve the text.
+- Keep aliases and tags as lists, even for one item. For longer lists, write each entry on its own line.
+
+```yaml
+aliases:
+  - Apple trial
+  - Orchard study
+```
+
+If an alias is missing, check the closing `---`, the list indentation, and whether another Page already uses that name. Reopen the folder after saving external changes.
