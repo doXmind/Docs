@@ -1,41 +1,158 @@
 {
-  "version": "1.12.0",
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "doXmind",
+  "colors": {
+    "primary": "#111111",
+    "light": "#333333",
+    "dark": "#F2F2F2"
+  },
+  "favicon": "/logo/favicon.svg",
   "navigation": {
-    "Get started": {
-      "introduction": "Overview",
-      "quickstart": "Your first workspace",
-      "reference/whats-new": "What’s new"
-    },
-    "Write": {
-      "markdown/editor": "Edit a page",
-      "markdown/rich-blocks": "Tables, images & more",
-      "markdown/save-and-export": "Save & export"
-    },
-    "Connect notes": {
-      "guides/links": "Links & embeds",
-      "guides/find-and-reuse": "Search & references",
-      "guides/daily-notes": "Daily notes & templates",
-      "guides/properties": "Properties & tags",
-      "guides/collections": "Collections"
-    },
-    "Manage files": {
-      "workspaces/opening-files": "Files & folders",
-      "workspaces/file-management": "Organize a workspace",
-      "workspaces/attachments": "Attachments",
-      "workspaces/storage-and-sidecars": "Storage & privacy",
-      "workspaces/recovery": "Recover files"
-    },
-    "Reference": {
-      "reference/keyboard-shortcuts": "Keyboard shortcuts",
-      "reference/settings": "Settings",
-      "reference/supported-formats": "Supported formats",
-      "reference/troubleshooting": "Troubleshooting"
+    "languages": [
+      {
+        "language": "en",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "reference/whats-new"
+            ]
+          },
+          {
+            "group": "Write",
+            "pages": [
+              "markdown/editor",
+              "markdown/rich-blocks",
+              "markdown/save-and-export"
+            ]
+          },
+          {
+            "group": "Connect notes",
+            "pages": [
+              "guides/links",
+              "guides/find-and-reuse",
+              "guides/daily-notes",
+              "guides/properties",
+              "guides/collections"
+            ]
+          },
+          {
+            "group": "Manage files",
+            "pages": [
+              "workspaces/opening-files",
+              "workspaces/file-management",
+              "workspaces/attachments",
+              "workspaces/storage-and-sidecars",
+              "workspaces/recovery"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/keyboard-shortcuts",
+              "reference/settings",
+              "reference/supported-formats",
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "cn",
+        "groups": [
+          {
+            "group": "开始使用",
+            "pages": [
+              "zh/introduction",
+              "zh/quickstart",
+              "zh/reference/whats-new"
+            ]
+          },
+          {
+            "group": "写作与编辑",
+            "pages": [
+              "zh/markdown/editor",
+              "zh/markdown/rich-blocks",
+              "zh/markdown/save-and-export"
+            ]
+          },
+          {
+            "group": "关联笔记",
+            "pages": [
+              "zh/guides/links",
+              "zh/guides/find-and-reuse",
+              "zh/guides/daily-notes",
+              "zh/guides/properties",
+              "zh/guides/collections"
+            ]
+          },
+          {
+            "group": "文件管理",
+            "pages": [
+              "zh/workspaces/opening-files",
+              "zh/workspaces/file-management",
+              "zh/workspaces/attachments",
+              "zh/workspaces/storage-and-sidecars",
+              "zh/workspaces/recovery"
+            ]
+          },
+          {
+            "group": "使用参考",
+            "pages": [
+              "zh/reference/keyboard-shortcuts",
+              "zh/reference/settings",
+              "zh/reference/supported-formats",
+              "zh/reference/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "light": "/logo/logo-light.svg",
+    "dark": "/logo/logo-dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Website",
+        "href": "https://doxmind.com"
+      },
+      {
+        "label": "Releases",
+        "href": "https://github.com/doXmind/releases/releases/latest"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Download for Apple silicon",
+      "href": "https://github.com/doXmind/releases/releases/latest/download/doXmind-mac-arm64.dmg"
     }
   },
-  "aliases": {
-    "pdf/edit-and-annotate": "workspaces/attachments",
-    "spreadsheets/workbooks": "workspaces/attachments",
-    "attachments/pdf": "workspaces/attachments",
-    "attachments/spreadsheets": "workspaces/attachments"
-  }
+  "redirects": [
+    {
+      "source": "/pdf/edit-and-annotate",
+      "destination": "/workspaces/attachments",
+      "permanent": true
+    },
+    {
+      "source": "/spreadsheets/workbooks",
+      "destination": "/workspaces/attachments",
+      "permanent": true
+    },
+    {
+      "source": "/attachments/pdf",
+      "destination": "/workspaces/attachments",
+      "permanent": true
+    },
+    {
+      "source": "/attachments/spreadsheets",
+      "destination": "/workspaces/attachments",
+      "permanent": true
+    }
+  ]
 }

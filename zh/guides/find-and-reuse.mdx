@@ -14,7 +14,7 @@ description: "凭文件名、正文片段或其他页面中的链接找到一段
 
 ## 在整个文件夹里找一句话
 
-按 `⌘⇧F`，输入 `north gate`。在 [Orchard 示例](/examples/Orchard.zip)中，找到 **Field notes** 下的搜索结果。如果结果已折叠，先展开它，再点击匹配的那一行，跳到记录蜜蜂数量的说明。
+按 `⌘⇧F`，输入 `north gate`。在 [Orchard 示例](https://docs.doxmind.com/examples/Orchard.zip)中，找到 **Field notes** 下的搜索结果。如果结果已折叠，先展开它，再点击匹配的那一行，跳到记录蜜蜂数量的说明。
 
 侧边栏按页面归类显示结果。输入时就会开始搜索。如果只搜一个字，按 `Return` 确认。
 
@@ -22,10 +22,10 @@ description: "凭文件名、正文片段或其他页面中的链接找到一段
 | --- | --- |
 | `"north gate"` | Markdown 正文中的完整短语，忽略大小写 |
 | `file:"Field notes" bees` | 含有 `bees` 的行，范围限定为文件名含 `Field notes` 的笔记 |
-| `path:"Daily Notes" Orchard` | [每日日志](/guides/daily-notes)中提到 Orchard 的行 |
+| `path:"Daily Notes" Orchard` | [每日日志](/zh/guides/daily-notes)中提到 Orchard 的行 |
 | `bees -path:Archive` | 含有 `bees` 的行，排除路径中带 `Archive` 的文件 |
 
-侧边栏最多显示 50 个匹配页面。如果提示结果过多或文件无法读取，可以缩小搜索范围，或检查文件访问权限。要按 YAML 中的标签等[页面属性](/guides/properties)筛选，请使用[集合](/guides/collections)。
+侧边栏最多显示 50 个匹配页面。如果提示结果过多或文件无法读取，可以缩小搜索范围，或检查文件访问权限。要按 YAML 中的标签等[页面属性](/zh/guides/properties)筛选，请使用[集合](/zh/guides/collections)。
 
 ## 追溯一条记录的来源
 
@@ -51,6 +51,6 @@ Count bees near the north gate for [[Orchard]].
 [[/Field notes]]
 ```
 
-预览中的上下文不会一起复制。原文里的相对链接也不会改写，粘贴到其他文件夹后记得检查。想让摘录随原文一起更新，可以[嵌入这段内容](/guides/links)。
+预览中的上下文不会一起复制。原文里的相对链接也不会改写，粘贴到其他文件夹后记得检查。想让摘录随原文一起更新，可以[嵌入这段内容](/zh/guides/links)。
 
 如果来源文件有变化，重新打开**查看引用来源**即可刷新。出现**已复制原文行**的提示时，说明 doXmind 无法确认唯一的来源链接。你可以输入 `[[`，选中正确的文件，手动补上链接。

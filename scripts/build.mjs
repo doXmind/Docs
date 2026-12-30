@@ -6,9 +6,20 @@ import { layout, escape, localUrl } from './layout.mjs'
 
 const origin = 'https://docs.doxmind.com'
 const read = (path) => readFileSync(path, 'utf8')
-const { version, navigation, aliases } = JSON.parse(read('docs.json'))
-const pages = Object.entries(navigation).flatMap(([group, items]) =>
-  Object.entries(items).map(([slug, label]) => ({ group, slug, label })),
+const { version } = JSON.parse(read('package.json'))
+const { navigation, redirects } = JSON.parse(read('docs.json'))
+const [english, chinese] = navigation.languages
+const pages = english.groups.flatMap(({ group, pages }, i) => {
+  const translated = chinese.groups[i]
+  if (
+    translated.pages.length !== pages.length ||
+    pages.some((slug, j) => translated.pages[j] !== 'zh/' + slug)
+  )
+    throw Error('Mismatched translations in ' + group)
+  return pages.map((slug) => ({ group, slug }))
+})
+const aliases = Object.fromEntries(
+  redirects.map(({ source, destination }) => [source.slice(1), destination.slice(1)]),
 )
 const slugs = new Set(pages.map((p) => p.slug))
 if (slugs.size !== pages.length) throw Error('Duplicate guide in docs.json')
@@ -50,14 +61,15 @@ execFileSync(
 function compile(page, lang, search) {
   const file = (lang === 'zh' ? 'zh/' : '') + page.slug + '.mdx'
   const source = read(file).trim().replaceAll('\r\n', '\n')
-  const match = source.match(/^---\ntitle: (".+")\ndescription: (".+")\n---\n+([\s\S]+)$/)
+  const match = source.match(
+    /^---\ntitle: (".+")\n(?:sidebarTitle: (".+")\n)?description: (".+")\n---\n+([\s\S]+)$/,
+  )
   if (!match) throw Error('Missing title, description or body in ' + file)
   const title = JSON.parse(match[1]),
-    description = JSON.parse(match[2])
+    label = JSON.parse(match[2] || match[1]),
+    description = JSON.parse(match[3])
   const url = localUrl(page.slug, lang)
-  const body = match[3].replace(/\]\(\/([\w/-]+)(#[^)]*)?\)/g, (full, slug, anchor) =>
-    slugs.has(slug) ? `](${localUrl(slug, lang)}${anchor || ''})` : full,
-  )
+  const body = match[4].replaceAll(origin + '/examples/Orchard.zip', '/examples/Orchard.zip')
   const headings = []
   const renderer = new marked.Renderer()
   renderer.heading = function ({ depth, tokens }) {
@@ -93,7 +105,7 @@ function compile(page, lang, search) {
   headings.forEach(({ id, name }, i) =>
     search.push({ url: url + '#' + id, title, heading: name, body: text(parts[i + 1]) }),
   )
-  return { ...page, title, description, url, body, html, headings }
+  return { ...page, title, label, description, url, body, html, headings }
 }
 
 for (const lang of languages) {
