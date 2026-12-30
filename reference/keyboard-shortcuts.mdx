@@ -1,29 +1,84 @@
 ---
 title: "Keyboard shortcuts"
-description: "Navigate and edit faster in the macOS desktop app."
+description: "Look up the macOS defaults for opening files, searching, formatting text, and moving blocks. Assign your own keys to workspace commands."
 ---
 
-The current public release uses macOS shortcuts.
+Use `⌘P` to **run a command**, `⌘O` to **switch files**, and `⌘K` to **link selected text**. To open a file from disk, use `⌘⌥O`.
+
+These are the defaults for doXmind on macOS. `⌘` means Command, `⌥` means Option, and `⇧` means Shift.
+
+## Open and save
 
 | Action | Shortcut |
 | --- | --- |
-| New Page in an open workspace | `Cmd+N` |
-| New window | `Cmd+Shift+N` |
-| Open file | `Cmd+O` |
-| Open folder | `Cmd+Shift+O` |
-| Save | `Cmd+S` |
-| Find in document or workbook | `Cmd+F` |
-| Command palette | `Cmd+K` |
-| Quick file switcher | `Cmd+Tab` |
-| Quick file switcher from the Edit menu | `Cmd+P` |
-| Toggle sidebar | `Cmd+B` |
-| Focus mode | `F11` |
-| Exit focus mode | `Esc` |
-| Shortcut reference | `Cmd+Shift+?` |
-| Reveal active source file in Finder | `Cmd+Option+R` |
+| New Page | `⌘N` |
+| New window | `⌘⇧N` |
+| Open a file from disk | `⌘⌥O` |
+| Open a folder | `⌘⇧O` |
+| Save the current Page | `⌘S` |
+| Reveal the file in Finder | `⌘⌥R` |
+| Open Settings | `⌘,` |
 
-Standard shortcuts for undo, redo, cut, copy, paste, and select all work in the active editor.
+## Navigate and search
 
-<Tip>
-  Press `Cmd+Shift+?` inside doXmind for the shortcut reference available in your installed version.
-</Tip>
+| Action | Shortcut |
+| --- | --- |
+| Toggle the command palette | `⌘P` |
+| Open the quick switcher | `⌘O` |
+| Search the workspace | `⌘⇧F` |
+| View references to a saved Page in an open folder | `⌘⇧L` |
+| Find in the current Page | `⌘F` |
+| Next or previous match in the search field | `Return` or `⇧ Return` |
+| Find and replace in the Page | `⌘⌥F` |
+| Toggle the sidebar when no text is selected | `⌘B` |
+| Toggle focus mode | `F11` |
+| Show the shortcut reference | `⌘⇧/` on a US keyboard |
+
+If macOS takes `F11`, open the command palette and run **Toggle focus mode**. `Esc` closes a menu or clears a selection first. It leaves focus mode when nothing else handles the key.
+
+## Edit text
+
+| Action | Shortcut |
+| --- | --- |
+| Bold, italic, or inline code on a selection | `⌘B`, `⌘I`, or `⌘E` |
+| Strike through selected text | `⌘⇧X` |
+| Link selected text or edit the link at the cursor | `⌘K` |
+| Add a line within a paragraph | `⇧ Return` |
+| Undo or redo | `⌘Z` or `⌘⇧Z` |
+| Cut, copy, or paste | `⌘X`, `⌘C`, or `⌘V` |
+
+With text selected in a paragraph, `⌘B` changes bold formatting. To hide the sidebar without losing the selection, use **View** → **Toggle Sidebar**.
+
+## Select and move blocks
+
+| Action | Shortcut |
+| --- | --- |
+| Insert a block from an empty paragraph | `/`, then type a name |
+| Open actions for the current block | `⌘/` |
+| Select the block while editing text | `Esc` with menus closed |
+| Extend a block selection | `⇧↑` or `⇧↓` |
+| Select all blocks after selecting one | `⌘A` |
+| Move a block or selected group | `⌥↑` or `⌥↓` |
+| Duplicate a block or selected group | `⌘D` |
+| Delete selected blocks | `Delete` |
+| Resume editing a selected text block | `Return` |
+
+When whole blocks are selected, `⌘C` copies their Markdown. A selected list parent includes its nested items. See [write and edit Pages](/markdown/editor).
+
+## Lists and tables
+
+| Where you are | Key | Result |
+| --- | --- | --- |
+| List item | `Tab` or `⇧ Tab` | Indent or outdent |
+| Empty list item | `Return` | Move out one level or end the list |
+| Table cell | `Tab` or `⇧ Tab` | Next or previous cell |
+| Last cell of a table | `Tab` | Add a row and enter its first cell |
+| Table cell | `Return` | Move down a row in the same column, adding one if needed |
+
+## Change a shortcut
+
+1. Press `⌘,` and open **Hotkeys**.
+2. Click the key beside a listed command and press the combination you want. Press `Esc` to cancel.
+3. Resolve any warning that two commands share a key. Changes take effect immediately.
+
+You can also bind a command that starts without a shortcut, such as **Open today's Daily Note**. Use the reset control beside a command to restore its default. **Reset every key to its default** applies to the entire list.

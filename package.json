@@ -1,21 +1,17 @@
 {
-  "name": "doXmind",
-  "version": "1.0.0",
-  "description": "Official documentation for doXmind",
-  "scripts": {
-    "dev": "mintlify dev",
-    "build": "mintlify validate",
-    "validate": "mintlify validate",
-    "check:links": "mintlify broken-links"
+  "name": "doxmind-docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
   },
-  "keywords": [
-    "documentation",
-    "doxmind",
-    "mintlify"
-  ],
-  "author": "doXmind Team",
-  "license": "MIT",
-  "devDependencies": {
-    "mintlify": "^4.0.0"
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && python3 -m http.server 4179 --bind 127.0.0.1 --directory dist",
+    "validate": "npm run build",
+    "check:links": "npm run build"
+  },
+  "dependencies": {
+    "marked": "18.4.5"
   }
 }

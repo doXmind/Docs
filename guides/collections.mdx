@@ -1,0 +1,78 @@
+---
+title: "Build a collection"
+description: "Turn a folder of notes into a table, board or calendar. Each row comes from a Markdown Page."
+---
+
+## See a working table
+
+Open the [Orchard example](/examples/Orchard.zip) as a folder and select **Visits**. There’s one row, **Field notes**, with status `planned` and a date of `2027-04-08`. The project overview stays out of the table because its type is `project`.
+
+![The Visits collection in doXmind showing Field notes, its status and due date](/assets/visits.png)
+
+A collection is a read-only view. To change a date or status, change the [properties](/guides/properties) in the original file.
+
+## Add a second visit
+
+Save your work and close the workspace before changing files in a text editor. In the same folder, create `South row.md` as plain text. Start the file with these lines.
+
+```markdown
+---
+type: visit
+status: booked
+due: "2027-04-11"
+---
+
+# South row
+
+Check the trees beside the stream.
+```
+
+Save the file, reopen the folder in doXmind and select **Visits**. **South row** should follow **Field notes** in date order.
+
+## Write your own query
+
+Here is the entire collection from `Visits.md`. To reuse it, put the fenced section in a Markdown file, including the opening and closing backticks.
+
+````markdown
+```doxmind-collection
+{
+  "version": 2,
+  "view": "table",
+  "filters": [{ "property": "type", "operator": "equals", "value": "visit" }],
+  "columns": ["status", "due"],
+  "sort": [{ "property": "due", "direction": "asc" }]
+}
+```
+````
+
+- **filters** selects the Pages. Every condition must match. You can use `equals`, `contains` or `exists`.
+- **columns** chooses the properties to display beside each Page.
+- **sort** puts the earliest date first. Use `desc` to reverse the order. Pages without a value come last.
+
+Keep all three arrays, even when one is empty. Use double quotes in JSON and leave off trailing commas.
+
+## Switch to a board or calendar
+
+In the example above, replace the line `"view": "table",` with one of the following pairs of lines. Keep the comma after the second line because `filters` comes next.
+
+**Group visits by status**
+
+```json
+"view": "board",
+"groupBy": "status",
+```
+
+The two visits appear in separate columns. Check **Missing** for Pages without a status.
+
+**View visits by date**
+
+```json
+"view": "calendar",
+"dateBy": "due",
+```
+
+Use a real calendar date in `YYYY-MM-DD` form. Look under **Unscheduled** for missing or invalid dates.
+
+## When the table is empty
+
+Open the entire folder, confirm the file is saved, then compare the spelling of `type` and `visit` with the filter. To see all Pages, temporarily use `"filters": []`. If the definition itself fails, start with the complete example above and change one field at a time.

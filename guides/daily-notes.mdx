@@ -1,0 +1,45 @@
+---
+title: "Daily Notes and templates"
+description: "Keep a running log for today, find an earlier entry, or start a separate Page from a built-in template."
+---
+
+Use **Today's Daily Note** when you want each visit during the day to open the same file. For a separate record of each meeting or study session, start with **From Template**.
+
+## Start today's log
+
+1. Choose **Open Folder** and select the folder where you want to keep your entries. Daily Notes require a folder workspace.
+2. On the workspace home, choose **Today's Daily Note**. From the editor, press `⌘P`, type `daily`, and choose **Open today's Daily Note**.
+3. Write under the date heading and press `⌘S`.
+
+On April 8, 2027, this creates `Daily Notes/2027-04-08.md` at the top of that workspace. doXmind uses the local date on your Mac. The new Page has a date heading and a `date` field in its [frontmatter](/guides/properties).
+
+Run the command again later that day to reopen the same entry. If you already have a file named `2027-04-08.markdown` in that folder, doXmind can open it too. Each workspace has its own log.
+
+## Bring a daily observation back to a project
+
+In the [Orchard example](/examples/Orchard.zip), add a short observation to today's entry.
+
+```markdown
+## Morning visit
+
+Saw 12 bees at the north gate for [[Orchard]].
+
+- [ ] Compare with the afternoon count.
+```
+
+Save the entry. Press `⌘O`, find **Orchard**, and open it. Press `⌘⇧L` to see the observation alongside other [references to this project](/guides/find-and-reuse). The task stays in your daily entry.
+
+## Find an earlier entry
+
+- **You know the date.** Press `⌘O` and enter the date in `YYYY-MM-DD` form, or browse the **Daily Notes** folder.
+- **You remember a detail.** Press `⌘⇧F` and search for `path:"Daily Notes" bees`.
+
+The daily command looks for a dated filename in **Daily Notes**. If you move or rename today's entry, using the command again can create another file. Check the original location before adding more notes.
+
+## Start a separate Page from a template
+
+In the files sidebar, click **+** and choose **From Template**. Pick **Meeting Notes**, **Study Notes**, **Journal Entry**, **Blog Post**, or **Blank Document**.
+
+Each choice creates a new Markdown file at the top of the workspace. Replace the example content and give the file a descriptive name. For a second field visit, you could rename a **Meeting Notes** Page to `Orchard debrief.md` and [link it to the plan](/guides/links).
+
+**Journal Entry** gives you a fresh set of prompts each time. To continue the dated file you started this morning, use **Today's Daily Note**.

@@ -1,0 +1,73 @@
+---
+title: "表格、图片和图表"
+description: "用表格记录观察结果，在 Markdown 页面里插入照片、代码、图表和公式，或用提示框和折叠块整理补充说明。"
+---
+
+## 用表格记录观察结果
+
+打开 [Orchard 示例](/examples/Orchard.zip)中的 `Field notes.md`。在 **What to record** 下方的表格里，点击 Bramley 右边的空白单元格，输入 `12`，按 `Tab`，再输入 `3`。这一行就记下了 12 朵盛开的花和 3 次蜜蜂访花。
+
+要新建表格，在空行输入 `/table` 并按 `Return`，然后点击表头单元格修改列名。下面这张两列表格按苹果品种汇总了访花次数。
+
+```markdown
+| Tree    | Bee visits |
+| ------- | ---------: |
+| Bramley |          3 |
+| Gala    |          7 |
+```
+
+- 按 `Tab` 前往下一个单元格。在最后一个单元格按 `Tab` 会新增一行，并跳到新行的第一列。
+- 按 `⇧ Tab` 返回上一个单元格。
+- 按 `Return` 移到同一列的下一行。如果已经在最后一行，表格会自动增加一行。
+- 要增加一列，把指针移到单元格上，点击该列**顶边**的手柄，选择 **Insert right** 向右插入，或 **Insert left** 向左插入。数字列可选择 **Align right** 右对齐。
+- 要调整一整行，点击该行**左边缘**的手柄。**Clear contents** 清空内容，**Delete** 删除整行。
+
+表格里的值由你在当前页面填写。要自动列出文件夹中符合条件的页面，请使用[集合](/guides/collections)。
+
+## 插入照片
+
+先把页面保存到工作区。点击段落中的插入位置，然后粘贴图片，或把图片拖进正文。doXmind 会把图片复制到工作区的 `assets` 文件夹，并在页面内插入使用相对路径的 Markdown 链接。每张图片最大为 20 MiB。
+
+如果图片已经在工作区里，可以输入 `/image` 插入占位符，再替换示例路径和图片说明。假设 `Field notes.md` 位于工作区根目录，照片保存在 `assets` 里，可以这样引用。
+
+```markdown
+![First blossoms in the north orchard](assets/blossoms.jpg)
+```
+
+如果页面放在下一级文件夹里，路径就改为 `../assets/blossoms.jpg`。请把图片保存在工作区内。如果看不到预览，从页面所在文件夹开始核对路径和文件扩展名。把 Markdown 文件发给别人时，记得一并附上图片，并保留相同的相对路径。
+
+## 添加代码、图表或公式
+
+**代码**　输入 `/code` 插入代码块，在其中输入或粘贴代码。通过块上的语言选项设置语法高亮。
+
+**图表**　输入 `/mermaid`，把 **Mermaid source** 中的示例替换为下面的内容。编辑器会自动补上 Markdown 代码块的起止标记。
+
+```mermaid
+flowchart LR
+  A[Count flowers] --> B[Record bee visits]
+  B --> C[Compare trees]
+```
+
+**公式**　输入 `/equation`，在 **LaTeX source** 中填写 `\frac{3}{10} = 30\%`。doXmind 会自动补上两侧的 `$$`。点击已经渲染的公式或图表，即可再次编辑源码。
+
+## 突出提示或折叠细节
+
+把下面的 Markdown 粘贴到空白块里，即可创建提示框。每行开头都要保留 `>`。点击提示框图标可以切换提示类型。
+
+```markdown
+> [!NOTE] Counting rule
+> Count a bee once per visit, even if it lands on several flowers.
+```
+
+要创建折叠块，请保留正文前后的空行。点击箭头可以展开或收起正文，点击标题文字可以编辑标题。
+
+```markdown
+<details>
+<summary>How we sampled each plot</summary>
+
+We checked the first ten trees along the **east fence**.
+
+</details>
+```
+
+其他 Markdown 阅读器可能会直接显示这些块的源码。遇到 doXmind 尚未支持的语法，也可以直接编辑原始 Markdown。若想让对方看到页面的排版效果，可以[导出 PDF](/markdown/save-and-export)。

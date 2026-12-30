@@ -1,22 +1,49 @@
 ---
-title: "Save and export Pages"
-description: "Save portable Markdown and create local PDF copies."
+title: "Save, copy, and export"
+description: "Check whether a Page has saved, preserve both versions after a conflict, and choose between an editable Markdown copy and a PDF."
 ---
 
-## Save
+Open **More** (the three dots in the Page header) to see the save status and file actions.
 
-Press `Cmd+S` to update the Page's `.md` or `.markdown` source. Page body, properties, aliases, tags, links, and supported Block syntax are written to canonical Markdown and YAML frontmatter.
+| What you need | Choose | Result |
+| --- | --- | --- |
+| Update the file you're editing | **Save** or `⌘S` | The current Markdown file |
+| Make a separate editable copy | **Copy Markdown Source** | A new file with the full Markdown source and frontmatter |
+| Send a readable snapshot | **Export as PDF** | A PDF of the rendered Page |
 
-The source file is the complete Page. A normal save does not create or update a same-name `.doxmind` sidecar.
+## Check that your work is saved
 
-## Export PDF
+If you started a new Page without a file location, press `⌘S` and choose a folder and filename. For example, save `Field notes.md` alongside `Orchard.md` so both Pages belong to the same workspace.
 
-Use **Export PDF** to create a PDF copy of the rendered Page. Choose a destination in the macOS save dialog; the original Markdown Page remains unchanged.
+**Autosave** is on by default. For a Page with a location, it writes edits after a pause in typing. Toggle it in **More**. To check the file before opening it in another app, wait for **Saved**, then press `⌘⌥R` to reveal it in Finder.
 
-<Note>
-  PDF export is derived output. It does not turn the PDF into an editable Page or Attachment state.
-</Note>
+The `.md` or `.markdown` file contains the Page. Images and linked files remain separate. See [how local storage works](/workspaces/storage-and-sidecars).
 
-## External edits
+## Keep both versions after an outside edit
 
-If the Markdown file changes outside doXmind, the external text remains authoritative. Resolve the visible conflict before continuing with local edits.
+If another app changes the file while you have unsaved edits, doXmind pauses saving. A save or close request may be blocked until you choose a version.
+
+1. Select **Compare versions**. **My draft** shows your edits. **On disk** shows the corresponding text in the external file.
+2. Choose **Save draft copy…** and give it an unused name such as `Field notes draft.md`. Wait for the message confirming the save.
+3. Choose **Reload disk version** to keep the external changes in the original file. This discards the open draft, so confirm the copy exists first.
+4. Open the saved draft copy and bring any edits you want into the original.
+
+**Save draft copy… saves the body only.** It omits the original YAML frontmatter and leaves the conflict open. If you need the complete external file before overwriting it, duplicate that file in Finder.
+
+Choose **Keep my version** only when you intend to overwrite the external changes with your draft. This action does not merge the two versions.
+
+## Copy the full Markdown file
+
+Choose **More** → **Copy Markdown Source**, then pick a writable folder and an unused `.md` or `.markdown` filename. doXmind saves pending edits to the active Page first. The copy includes properties, tags, and aliases stored in the file.
+
+The copy keeps relative paths unchanged. If it goes into a different folder, check that its images and local links still resolve. For a short excerpt on the clipboard, use the block grip's **Copy Markdown** action instead.
+
+## Export a PDF
+
+1. Open the Page and check that images and diagrams have loaded.
+2. Choose **More** → **Export as PDF**.
+3. Choose a filename and destination in the macOS save dialog. Open the resulting PDF to check the layout.
+
+**Folded sections expand for export.** If you're sharing only part of a Page, copy the intended blocks to a new Page and export that one.
+
+doXmind creates the PDF locally without a printer. To revise it later, edit the Markdown Page and export again.

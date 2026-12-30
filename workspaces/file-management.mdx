@@ -1,30 +1,42 @@
 ---
-title: "Manage Pages and Attachments"
-description: "Create and organize local Markdown Pages while preserving read-only Attachments and recovery evidence."
+title: "Organize Pages and folders"
+description: "Create a project structure, bring in Markdown files, and review link changes before renaming or moving a Page."
 ---
 
-The workspace sidebar mirrors real files and folders on your Mac. Its actions differ for editable Pages and read-only Attachments.
+## Create a folder and add a Page
 
-## Create and organize
+1. Click **+** at the top of the sidebar and choose **New folder**. Name it `Observations`.
+2. Right-click **Observations** and choose **New page**. Name the Page `South row`. doXmind supplies the `.md` extension.
+3. Right-click the Page and choose **Reveal in Finder**. You should see `Observations/South row.md` inside your workspace.
 
-Use the **New** menu to create Pages, folders, or Pages from templates. You can rename or move Pages and folders within the workspace; Page state remains in the Markdown source.
+The **+** menu also offers **From Template** for starting a Page with a prepared structure.
 
-Ordinary Attachment actions are limited to **Open Externally** and **Reveal**. If legacy evidence exists, an Attachment can offer a separate recovery export; it does not mount an editor or change the source.
+## Copy existing notes into the project
 
-## Work with external editors
+Drag `.md` or `.markdown` files from Finder onto a folder in the sidebar. doXmind copies the selected files and leaves the originals in place. Linked images and other files need to travel separately. To keep a whole project together, [open its existing folder](/workspaces/opening-files).
 
-Markdown files remain portable text files, so you can edit them in another app. When doXmind detects a source change, it treats the external Markdown as authoritative.
+Files with unique names copy immediately. For each matching filename, choose an action and click **Apply**.
 
-<Warning>
-  Avoid editing the same Page in doXmind and another app at the same time. Resolve any external-edit prompt before continuing.
-</Warning>
+| Choice | Result |
+| --- | --- |
+| **Keep both** | Creates a separate copy, for example `South row (2).md`. |
+| **Skip** | Leaves both files in their current locations. |
+| **Replace** | Overwrites the workspace file with the incoming copy. Save a backup first. |
 
-## Delete and restore
+## Move or rename a Page
 
-Deleting a Page from doXmind moves its Markdown source to the macOS Trash. Attachment deletion is not offered in doXmind, and there is no separate in-app Trash.
+Drag a Page or folder onto its destination folder. For a nested Page, right-click and choose **Move to Root** to return it to the top level. To change a name, right-click the item, choose **Rename**, enter the new name and press Return. A Page keeps its original extension.
 
-To restore a Page, open the macOS Trash and restore the Markdown file to the intended folder. If legacy artifacts exist, restore the source, main sidecar, every `.bak`, `.lock`, and `.corrupt-*` artifact together before using an explicit recovery export.
+When a move or rename affects Page links, **Review link changes** shows the proposed edits and any links doXmind will leave alone.
 
-## Back up a workspace
+1. Choose **Show details**. Check the old and new targets. Body line numbers start after any YAML frontmatter.
+2. Check skipped links, especially when two Pages share a name. Choose **Cancel** to [make the target explicit](/guides/links) before trying again.
+3. Choose **Apply changes** to move the item and apply the listed repairs. Check relative image paths separately after the move.
 
-Back up the complete folder, including hidden files. Finder can show hidden files with `Cmd+Shift+.`. See [Local storage and legacy sidecars](/workspaces/storage-and-sidecars) for recovery guidance.
+If a file changed during review, save or resolve the changes, then retry with a fresh preview.
+
+## Move items to Trash
+
+Right-click a Page or folder and choose **Move to Trash**. Check the name before confirming. Moving a folder to Trash also removes everything inside it from the workspace, including files the sidebar doesn't show.
+
+To undo a deletion, [restore the item from the macOS Trash](/workspaces/recovery).

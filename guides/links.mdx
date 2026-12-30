@@ -1,0 +1,43 @@
+---
+title: "Link and embed Pages"
+description: "Connect two notes, jump to a specific paragraph, or show a section from another Page without making a second copy."
+---
+
+Open the folder containing both Pages. In the [Orchard example](/examples/Orchard.zip), `Field notes.md` already links to `Orchard.md`. Try adding a link in the other direction.
+
+## Make your first link
+
+1. In `Orchard.md`, start a paragraph and type `See [[fi`.
+2. Select **Field notes** with the arrow keys. Press `Return` or `Tab` to complete the link. `Esc` dismisses the suggestions and leaves what you typed.
+3. Save with `⌘S` and move to another paragraph. Click the rendered **Field notes** link to open the Page.
+
+The file now contains `See [[Field notes]]`. To change the words readers see, write `See [[Field notes|the visit plan]]`. The filename stays the same.
+
+## Point to a heading or paragraph
+
+Suppose the field team needs the start time. Link to the exact instruction so they can skip the rest of the plan.
+
+- **Section** — `[[Field notes#North row]]` jumps to the heading `## North row`.
+- **Paragraph** — `[[Field notes#^gate-time]]` jumps to the paragraph ending in ` ^gate-time`. To make your own target, add a space and a unique marker such as `^gate-time` to the end of the paragraph.
+
+Use a heading or marker that appears only once on the destination Page. If the link opens the right file but misses the passage, check the spelling and look for duplicates.
+
+## Show a passage where you write
+
+In `Orchard.md`, put this on its own line with a blank line on either side.
+
+```markdown
+![[Field notes#North row]]
+```
+
+The preview includes **North row** and its subsections up to the next heading of the same or higher level. Click the Page name at the top of the preview to edit the original. The project file stores only the embed expression.
+
+Use `![[Field notes#^gate-time]]` to show just the timing instruction, or `![[Field notes]]` for the full Page. For a fixed quotation you can revise independently, [copy a line with its source](/guides/find-and-reuse).
+
+## Resolve a missing or ambiguous link
+
+A dashed underline means doXmind could not identify one Page. **Clicking a missing link such as `[[Soil tests]]` can create `Soil tests.md` at the top of the workspace.** Check the spelling first.
+
+If two Pages share a name, choose the intended folder in the suggestions or write a path such as `[[Visits/Field notes]]`. A bare name can resolve to a file beside the current Page before doXmind checks the rest of the folder. [Aliases](/guides/properties) let you use another name for the same file.
+
+To see who links back, open the destination Page and press `⌘⇧L` for [View references](/guides/find-and-reuse).
