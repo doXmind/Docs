@@ -2,6 +2,8 @@
 
 The [English](https://docs.doxmind.com/) and [简体中文](https://docs.doxmind.com/zh) guides describe the released macOS app. Both use the same [sample workspace](examples/Orchard).
 
+The [doXmind desktop app](https://github.com/doXmind/doXmind) is open source under [Apache-2.0](https://github.com/doXmind/doXmind/blob/main/LICENSE). See its [NOTICE](https://github.com/doXmind/doXmind/blob/main/NOTICE) for attribution and [trademark policy](https://github.com/doXmind/doXmind/blob/main/TRADEMARKS.md) for use of the name, logo and visual identity. Third-party components retain their own licenses.
+
 ## Preview and build
 
 Use Node.js 22 or newer and the `zip` command. Local preview also uses Python 3 to serve static files.

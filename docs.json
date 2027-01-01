@@ -123,6 +123,10 @@
         "href": "https://doxmind.com"
       },
       {
+        "label": "Source code",
+        "href": "https://github.com/doXmind/doXmind"
+      },
+      {
         "label": "Releases",
         "href": "https://github.com/doXmind/releases/releases/latest"
       }

@@ -101,7 +101,11 @@ export function layout({ items, index, lang, version, origin }) {
     <details class="local"><summary>${t('All guides', '全部指南')}</summary>${nav}</details>
   </noscript>
   <aside class="rail"><nav id="chapters" aria-label="${t('Documentation', '文档目录')}">${nav}
-  <div class="meta"><a href="https://doxmind.com/">${t('Website', '官网')} ↗</a><a href="https://doxmind.com/download/">${t('Download', '下载')} ↗</a></div>
+  <div class="meta">
+    <a href="https://doxmind.com/">${t('Website', '官网')} ↗</a>
+    <a href="https://github.com/doXmind/doXmind">${t('Source code', '源代码')} ↗</a>
+    <a href="https://doxmind.com/download/">${t('Download', '下载')} ↗</a>
+  </div>
   </nav></aside>
   <main id="main" tabindex="-1" class="${index === 0 ? 'intro' : ''}">
     <div class="eyebrow">${group(page.group)}${index === 0 ? `<span>v${version}</span>` : ''}</div>
